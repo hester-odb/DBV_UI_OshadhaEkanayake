@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriPause — Clickable UI/UX Prototype | Think Before You Click</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- PRESENTER / JUDGE COMPANION SIDEBAR -->
+    <aside class="studio-sidebar">
+      <div class="studio-brand">
+        <div class="studio-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.2C4 16.5 7.4 21.1 12 22.5C16.6 21.1 20 16.5 20 11.2V5.5L12 2Z" fill="white" fill-opacity="0.18" stroke="white" stroke-width="1.8"/>
+            <rect x="9" y="8.2" width="2.2" height="7" rx="1.1" fill="white"/>
+            <rect x="12.8" y="8.2" width="2.2" height="7" rx="1.1" fill="#5EEAD4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>VeriPause</h1>
+          <p>Interactive Mobile Prototype</p>
+        </div>
+      </div>
+
+      <div class="track-pill">
+        Track: Think Before You Click<br/>
+        <span style="font-weight:500;opacity:0.9;">Spotting Fake News &amp; Scams</span>
+      </div>
+
+      <div>
+        <div class="sidebar-section-title">8 Key UI/UX Screens</div>
+        <div class="screen-nav-list" id="sidebarNav">
+          <button class="screen-nav-btn active" data-goto="onboarding">
+            <span class="screen-num">1</span>
+            <span class="screen-meta"><strong>Welcome &amp; Onboarding</strong><span>Value prop &amp; safe promise</span></span>
+          </button>
+          <button class="screen-nav-btn" data-goto="home">
+            <span class="screen-num">2</span>
+            <span class="screen-meta"><strong>Shield Dashboard</strong><span>Resilience score &amp; quick scan</span></span>
+          </button>
+          <button class="screen-nav-btn" data-goto="scan">
+            <span class="screen-num">3</span>
+            <span class="screen-meta"><strong>Quick Scan</strong><span>Paste SMS, link, or screenshot</span></span>
+          </button>
+          <button class="screen-nav-btn" data-goto="result">
+            <span class="screen-num">4</span>
+            <span class="screen-meta"><strong>Scan Result Verdict</strong><span>Inline highlights &amp; actions</span></span>
+          </button>
+          <button class="screen-nav-btn" data-goto="breakdown">
+            <span class="screen-num">5</span>
+            <span class="screen-meta"><strong>Red-Flag Breakdown</strong><span>Domain spoof &amp; trigger meters</span></span>
+          </button>
+          <button class="screen-nav-btn" data-goto="quiz">
+            <span class="screen-num">6</span>
+            <span class="screen-meta"><strong>Scam Lab Challenge</strong><span>Real or Fake daily micro-quiz</span></span>
+          </button>
+          <button class="screen-nav-btn" data-goto="community">
+            <span class="screen-num">7</span>
+            <span class="screen-meta"><strong>Family Circle &amp; Alerts</strong><span>Trending scams &amp; quick warn</span></span>
+          </button>
+          <button class="screen-nav-btn" data-goto="profile">
+            <span class="screen-num">8</span>
+            <span class="screen-meta"><strong>Progress &amp; Settings</strong><span>Streak, badges &amp; privacy</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-hint" id="screenHint">
+        <strong>Try this flow</strong>
+        Click <em>Get Started</em> inside the phone, run a Quick Scan on the Bank Phishing SMS, inspect the Red-Flag Breakdown, then test your skills in the Scam Lab!
+      </div>
+
+      <div class="studio-actions">
+        <button class="btn-outline-sm" id="prevBtn">← Prev</button>
+        <button class="btn-outline-sm" id="nextBtn">Next →</button>
+      </div>
+    </aside>
+
+    <!-- PHONE MOCKUP STAGE -->
+    <main class="phone-stage">
+      <div class="phone-frame">
+        <div class="phone-viewport">
+          <!-- Status Bar -->
+          <div class="status-bar">
+            <span>9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="status-icons">
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor">
+                <rect x="0" y="6" width="2.6" height="5" rx="0.8"/>
+                <rect x="3.8" y="4" width="2.6" height="7" rx="0.8"/>
+                <rect x="7.6" y="2" width="2.6" height="9" rx="0.8"/>
+                <rect x="11.4" y="0" width="2.6" height="11" rx="0.8"/>
+              </svg>
+              <svg width="21" height="11" viewBox="0 0 21 11" fill="none">
+                <rect x="0.6" y="0.6" width="17" height="9.8" rx="2.4" stroke="currentColor" stroke-width="1.2"/>
+                <rect x="2.2" y="2.2" width="12.6" height="6.6" rx="1.2" fill="currentColor"/>
+                <rect x="18.6" y="3.4" width="1.8" height="4.2" rx="0.9" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- ALL 8 SCREENS -->
+          <div class="screens-wrap">
+
+            <!-- SCREEN 1: ONBOARDING -->
+            <section class="screen active" id="screen-onboarding" data-screen="onboarding">
+              <div class="onboard-hero">
+                <div class="hero-shield-wrap">
+                  <svg width="54" height="54" viewBox="0 0 48 48" fill="none">
+                    <path d="M24 4L8 11V22.4C8 33 14.8 42.2 24 45C33.2 42.2 40 33 40 22.4V11L24 4Z" fill="#0D9488" fill-opacity="0.32" stroke="white" stroke-width="2.6"/>
+                    <rect x="18" y="16.5" width="4.4" height="14" rx="2.2" fill="white"/>
+                    <rect x="25.6" y="16.5" width="4.4" height="14" rx="2.2" fill="#99F6E4"/>
+                  </svg>
+                </div>
+                <div class="eyebrow">Digital Resilience</div>
+                <h1>Pause. Verify.<br/>Click Safely.</h1>
+                <p>Spot phishing links, urgent scams, and viral fake news in seconds — before you tap or forward.</p>
+              </div>
+
+              <div class="feature-pills">
+                <div class="feature-row">
+                  <div class="feature-icon" style="background:#e6f7f5;color:#0f766e;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                  </div>
+                  <div>
+                    <strong>Instant Red-Flag Check</strong>
+                    <span>Paste any text, link, or screenshot for a clear risk score.</span>
+                  </div>
+                </div>
+
+                <div class="feature-row">
+                  <div class="feature-icon" style="background:#eef2ff;color:#4338ca;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+                  </div>
+                  <div>
+                    <strong>Plain-Language Clues</strong>
+                    <span>See <em>why</em> a message looks suspicious — no tech jargon.</span>
+                  </div>
+                </div>
+
+                <div class="feature-row">
+                  <div class="feature-icon" style="background:#fffbeb;color:#d97706;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </div>
+                  <div>
+                    <strong>60-Second Scam Lab</strong>
+                    <span>Build lasting habits with daily “Real or Scam?” practice.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="onboard-dots">
+                <i class="active"></i><i></i><i></i>
+              </div>
+
+              <div class="onboard-footer">
+                <button class="btn-primary" data-goto="home">
+                  Get Started
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+                <p class="privacy-note">100% private • Checks run safely on your device</p>
+              </div>
+            </section>
+
+            <!-- SCREEN 2: HOME DASHBOARD -->
+            <section class="screen has-tabbar" id="screen-home" data-screen="home">
+              <div class="greeting-row">
+                <div>
+                  <p>Good morning</p>
+                  <h2>Hi, Maya 👋</h2>
+                </div>
+                <button class="streak-chip" data-goto="profile" style="border:1px solid var(--warn-border);cursor:pointer;">
+                  🔥 <span id="homeStreak">7</span>d streak
+                </button>
+              </div>
+
+              <!-- Digital Resilience Score Hero -->
+              <div class="score-hero-card">
+                <div class="score-ring">
+                  <svg width="84" height="84" viewBox="0 0 84 84">
+                    <circle cx="42" cy="42" r="35" stroke="rgba(255,255,255,0.16)" stroke-width="8" fill="none"/>
+                    <circle id="scoreRingArc" cx="42" cy="42" r="35" stroke="#2DD4BF" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="220" stroke-dashoffset="48"/>
+                  </svg>
+                  <div class="score-ring-val">
+                    <strong id="homeScore">78</strong>
+                    <span>SHIELD</span>
+                  </div>
+                </div>
+                <div class="score-copy">
+                  <h3>Resilience Score</h3>
+                  <p>You paused <strong>14</strong> risky clicks this month. Complete today’s quiz to hit 82.</p>
+                  <div class="mini-stats-row">
+                    <div class="mini-stat"><strong id="homeBlocked">14</strong><span>Threats Caught</span></div>
+                    <div class="mini-stat"><strong id="homeXP">420</strong><span>XP Earned</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Actions -->
+              <div class="section-hdr">
+                <h3>Quick Check</h3>
+                <button class="link-btn" data-goto="scan">Open Scanner →</button>
+              </div>
+              <div class="quick-actions-grid">
+                <button class="quick-tile" data-goto="scan" data-scantab="text">
+                  <div class="qt-ico" style="background:#e6f7f5;color:#0f766e;">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                  </div>
+                  <span>Paste SMS</span>
+                </button>
+                <button class="quick-tile" data-goto="scan" data-scantab="link">
+                  <div class="qt-ico" style="background:#eef2ff;color:#4338ca;">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  </div>
+                  <span>Check Link</span>
+                </button>
+                <button class="quick-tile" data-goto="scan" data-scantab="image">
+                  <div class="qt-ico" style="background:#fffbeb;color:#d97706;">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                  </div>
+                  <span>Screenshot</span>
+                </button>
+              </div>
+
+              <!-- Live Alert Banner -->
+              <div class="alert-banner" data-goto="community">
+                <div class="alert-dot">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div>
+                  <strong>Trending Near You • 312 reports</strong>
+                  <p>Fake “Scholarship Fee Refund” SMS asking for UPI PIN. Tap to warn your family circle.</p>
+                </div>
+              </div>
+
+              <!-- Recent Checks -->
+              <div class="section-hdr">
+                <h3>Recent Checks</h3>
+                <button class="link-btn" data-goto="quiz">Daily Quiz</button>
+              </div>
+
+              <div class="scan-item" data-load-scenario="phishing">
+                <div class="scan-ico" style="background:#fef2f2;color:#dc2626;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                </div>
+                <div class="scan-info">
+                  <strong>“Account Locked — Verify Now”</strong>
+                  <span>SMS Link • 2h ago</span>
+                </div>
+                <span class="badge badge-danger">Risk 92</span>
+              </div>
+
+              <div class="scan-item" data-load-scenario="fakenews">
+                <div class="scan-ico" style="background:#fffbeb;color:#d97706;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+                </div>
+                <div class="scan-info">
+                  <strong>“Schools closed nationwide tomorrow!”</strong>
+                  <span>Forwarded msg • Yesterday</span>
+                </div>
+                <span class="badge badge-warn">Risk 74</span>
+              </div>
+
+              <div class="scan-item" data-load-scenario="safe">
+                <div class="scan-ico" style="background:#ecfdf5;color:#059669;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <div class="scan-info">
+                  <strong>Library Book Due Reminder</strong>
+                  <span>Verified school email • 2d ago</span>
+                </div>
+                <span class="badge badge-safe">Safe 08</span>
+              </div>
+            </section>
+
+            <!-- SCREEN 3: QUICK SCAN -->
+            <section class="screen has-tabbar" id="screen-scan" data-screen="scan">
+              <div class="top-bar">
+                <button class="icon-btn" data-goto="home" aria-label="Back">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span class="top-title">Quick Scan</span>
+                <button class="icon-btn" id="clearScanBtn" title="Clear">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                </button>
+              </div>
+
+              <div class="segmented">
+                <button class="seg-btn active" data-tab="text">Paste Text</button>
+                <button class="seg-btn" data-tab="link">Link URL</button>
+                <button class="seg-btn" data-tab="image">Screenshot</button>
+              </div>
+
+              <div class="card" style="padding:13px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <strong style="font-size:12.5px;color:var(--navy);">Message or URL to inspect</strong>
+                  <span class="badge badge-teal">Offline Shield</span>
+                </div>
+                <textarea class="scan-textarea" id="scanInput">URGENT: Your bank account is SUSPENDED due to unusual activity! Verify your OTP and password in 10 minutes or lose access: http://secure-bank-kyc.xyz/login</textarea>
+                <div style="display:flex;gap:8px;margin-top:9px;">
+                  <button class="btn-outline-sm" id="pasteBtn">Paste Clipboard</button>
+                  <button class="btn-outline-sm" data-sample="phishing">Reset Sample</button>
+                </div>
+              </div>
+
+              <div class="section-hdr">
+                <h3>Try a realistic example</h3>
+              </div>
+              <div class="sample-chips">
+                <button class="sample-chip selected" data-sample="phishing">
+                  <div>
+                    <strong>🏦 Bank Suspension SMS</strong>
+                    <span>Fake urgency + spoofed .xyz link</span>
+                  </div>
+                  <span class="badge badge-danger">High Risk</span>
+                </button>
+                <button class="sample-chip" data-sample="fakenews">
+                  <div>
+                    <strong>📢 Viral WhatsApp Forward</strong>
+                    <span>Unverified claim + “share to 10 groups”</span>
+                  </div>
+                  <span class="badge badge-warn">Suspicious</span>
+                </button>
+                <button class="sample-chip" data-sample="safe">
+                  <div>
+                    <strong>📚 School Library Notice</strong>
+                    <span>Official .edu domain + no pressure</span>
+                  </div>
+                  <span class="badge badge-safe">Looks Safe</span>
+                </button>
+              </div>
+
+              <div class="privacy-shield-bar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>We never open the link or upload your private chats.</span>
+              </div>
+
+              <button class="btn-teal" id="analyzeBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="3"/></svg>
+                Analyze Safely
+              </button>
+            </section>
+
+            <!-- SCREEN 4: SCAN RESULT VERDICT -->
+            <section class="screen has-tabbar" id="screen-result" data-screen="result">
+              <div class="top-bar">
+                <button class="icon-btn" data-goto="scan" aria-label="Back">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span class="top-title">Safety Verdict</span>
+                <button class="icon-btn" id="shareVerdictBtn" title="Share warning">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                </button>
+              </div>
+
+              <div class="verdict-card danger" id="verdictCard">
+                <div>
+                  <div class="verdict-label" id="verdictEyebrow">High Risk Detected</div>
+                  <h2 id="verdictTitle">Likely Phishing Scam</h2>
+                  <p id="verdictSub">Do not tap the link or share your OTP. 3 major red flags found.</p>
+                </div>
+                <div class="risk-badge-box">
+                  <strong id="verdictScore">92</strong>
+                  <span>RISK / 100</span>
+                </div>
+              </div>
+
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <strong style="font-size:13px;color:var(--navy);">Highlighted Clues</strong>
+                  <span class="badge badge-navy" id="flagCountBadge">3 red flags</span>
+                </div>
+                <div class="annotated-msg" id="annotatedPreview"></div>
+              </div>
+
+              <div class="section-hdr">
+                <h3>Why it was flagged</h3>
+                <button class="link-btn" data-goto="breakdown">Deep Dive →</button>
+              </div>
+              <div class="flag-accordion" id="flagList"></div>
+
+              <div class="action-pair">
+                <button class="btn-danger" id="blockBtn">
+                  Block &amp; Report
+                </button>
+                <button class="btn-secondary" data-goto="breakdown">
+                  Inspect Clues
+                </button>
+              </div>
+              <button class="btn-teal" id="warnFamilyFromResult">
+                Share Safe Warning with Family
+              </button>
+            </section>
+
+            <!-- SCREEN 5: DEEP-DIVE RED-FLAG BREAKDOWN -->
+            <section class="screen has-tabbar" id="screen-breakdown" data-screen="breakdown">
+              <div class="top-bar">
+                <button class="icon-btn" data-goto="result" aria-label="Back">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span class="top-title">Red-Flag Breakdown</span>
+                <button class="icon-btn" data-goto="quiz" title="Practice">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </button>
+              </div>
+
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <strong style="font-size:13.5px;color:var(--navy);">Domain Check</strong>
+                  <span class="badge badge-danger" id="domainStatusBadge">Lookalike URL</span>
+                </div>
+                <div class="domain-compare" id="domainCompareBox">
+                  <div class="domain-row fake">
+                    <div>
+                      <div style="font-size:10px;font-weight:700;color:#991b1b;text-transform:uppercase;">In this message</div>
+                      <code>secure-bank-kyc.xyz</code>
+                    </div>
+                    <span class="badge badge-danger">✕ Fake</span>
+                  </div>
+                  <div class="domain-row real">
+                    <div>
+                      <div style="font-size:10px;font-weight:700;color:#065f46;text-transform:uppercase;">Real bank example</div>
+                      <code>officialbank.com</code>
+                    </div>
+                    <span class="badge badge-safe">✓ Official</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <strong style="font-size:13.5px;color:var(--navy);display:block;margin-bottom:12px;">Psychological Trigger Meter</strong>
+                <div class="meter-row">
+                  <div class="meter-label"><span>Artificial Urgency</span><span id="mUrgencyVal">94%</span></div>
+                  <div class="meter-track"><div class="meter-fill" id="mUrgencyBar" style="width:94%;background:#dc2626;"></div></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-label"><span>Fear / Threat Language</span><span id="mFearVal">86%</span></div>
+                  <div class="meter-track"><div class="meter-fill" id="mFearBar" style="width:86%;background:#f59e0b;"></div></div>
+                </div>
+                <div class="meter-row">
+                  <div class="meter-label"><span>Source Credibility</span><span id="mCredVal">12%</span></div>
+                  <div class="meter-track"><div class="meter-fill" id="mCredBar" style="width:12%;background:#059669;"></div></div>
+                </div>
+              </div>
+
+              <div class="card" style="background:linear-gradient(135deg,#f0fdfa,#eef2ff);border-color:#c7d2fe;">
+                <strong style="font-size:13px;color:var(--navy);display:block;margin-bottom:6px;">💡 Why scammers use this tactic</strong>
+                <p style="font-size:12px;line-height:1.5;color:var(--text-secondary);" id="whyInsightText">
+                  Countdown warnings (“in 10 minutes!”) trigger stress so your brain skips logical checking. Legitimate banks never ask for OTPs or passwords through text links.
+                </p>
+              </div>
+
+              <div class="card">
+                <strong style="font-size:13.5px;color:var(--navy);display:block;margin-bottom:6px;">Your 3-Step Safe Habit</strong>
+                <div class="checklist-row"><span class="check-circle">1</span><span><strong>Pause 10 seconds</strong> whenever a message demands instant action.</span></div>
+                <div class="checklist-row"><span class="check-circle">2</span><span><strong>Go direct</strong> — open your official app or website instead of tapping links.</span></div>
+                <div class="checklist-row"><span class="check-circle">3</span><span><strong>Cross-check</strong> rumors with 2 trusted news sources before forwarding.</span></div>
+              </div>
+
+              <button class="btn-primary" data-goto="quiz">
+                Practice in Scam Lab →
+              </button>
+            </section>
+
+            <!-- SCREEN 6: SCAM LAB MICRO-CHALLENGE -->
+            <section class="screen has-tabbar" id="screen-quiz" data-screen="quiz">
+              <div class="top-bar">
+                <button class="icon-btn" data-goto="home" aria-label="Back">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span class="top-title">Scam Lab</span>
+                <span class="badge badge-teal" id="quizXPBadge">+25 XP</span>
+              </div>
+
+              <div class="quiz-progress-bar">
+                <span style="font-size:12px;font-weight:800;color:var(--navy);" id="quizStepText">Case 1 of 3</span>
+                <div class="quiz-track"><div class="quiz-fill" id="quizProgressFill" style="width:33%;"></div></div>
+              </div>
+
+              <div class="quiz-card">
+                <div class="msg-sender">
+                  <div class="avatar-circle" id="quizAvatar">📦</div>
+                  <div>
+                    <strong style="font-size:13px;color:var(--navy);display:block;" id="quizSender">Delivery-Update</strong>
+                    <span style="font-size:11px;color:var(--text-muted);" id="quizChannel">SMS • Unknown number</span>
+                  </div>
+                </div>
+                <div class="msg-bubble" id="quizMessage">
+                  Your parcel could not be delivered (wrong address). Pay ₹45 re-delivery fee today to avoid return: <a href="#">http://track-pkg-help.top/pay</a>
+                </div>
+                <div style="font-size:11.5px;color:var(--text-muted);font-weight:600;text-align:center;">
+                  Pause &amp; inspect the sender, link, and urgency before deciding.
+                </div>
+              </div>
+
+              <div class="quiz-btns">
+                <button class="choice-btn scam" data-answer="scam">
+                  <span style="font-size:24px;">🚨</span>
+                  Scam / Fake
+                </button>
+                <button class="choice-btn safe" data-answer="safe">
+                  <span style="font-size:24px;">✅</span>
+                  Looks Safe
+                </button>
+              </div>
+
+              <div class="quiz-feedback" id="quizFeedback"></div>
+
+              <button class="btn-primary" id="quizNextBtn" style="display:none;">
+                Next Challenge →
+              </button>
+
+              <div class="card" style="padding:13px 14px;background:#f8fafc;">
+                <strong style="font-size:12.5px;color:var(--navy);display:block;margin-bottom:7px;">Quick Clues to Spot</strong>
+                <div class="checklist-row" style="padding:6px 0;"><span class="check-circle">1</span><span>Check the <strong>domain ending</strong> (e.g., <code>.top</code>, <code>.xyz</code> vs official sites).</span></div>
+                <div class="checklist-row" style="padding:6px 0;"><span class="check-circle">2</span><span>Look for <strong>small urgent fees</strong> or threats of return/suspension.</span></div>
+                <div class="checklist-row" style="padding:6px 0;"><span class="check-circle">3</span><span>Never enter a <strong>UPI PIN / OTP</strong> to receive money or refunds.</span></div>
+              </div>
+            </section>
+
+            <!-- SCREEN 7: FAMILY CIRCLE & COMMUNITY ALERTS -->
+            <section class="screen has-tabbar" id="screen-community" data-screen="community">
+              <div class="top-bar">
+                <button class="icon-btn" data-goto="home" aria-label="Back">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span class="top-title">Community Alerts</span>
+                <span class="badge badge-danger" id="liveAlertsCount">3 Live</span>
+              </div>
+
+              <div class="trending-card">
+                <div class="trending-top">
+                  <span class="badge badge-danger">High Spike • 312 reports</span>
+                  <span style="font-size:11px;color:var(--text-muted);font-weight:600;">18m ago</span>
+                </div>
+                <h4>Fake Scholarship Refund SMS</h4>
+                <p>Scammers claim students won a fee refund and ask them to scan a QR code or enter their UPI PIN.</p>
+                <button class="btn-teal" style="padding:10px;" data-warn="Scholarship Refund SMS">
+                  Warn Family Circle
+                </button>
+              </div>
+
+              <div class="trending-card">
+                <div class="trending-top">
+                  <span class="badge badge-warn">Viral Rumor • 189 reports</span>
+                  <span style="font-size:11px;color:var(--text-muted);font-weight:600;">1h ago</span>
+                </div>
+                <h4>“Free Festival Smartphone” Chain Link</h4>
+                <p>WhatsApp forward asks users to share with 10 groups to unlock a prize — actually steals contacts.</p>
+                <button class="btn-secondary" style="padding:9px;" data-warn="Free Smartphone Chain Link">
+                  Send Safe Alert
+                </button>
+              </div>
+
+              <div class="section-hdr">
+                <h3>Your Safe Family Circle</h3>
+                <button class="link-btn" id="inviteCircleBtn">+ Invite</button>
+              </div>
+              <div class="card" style="padding:6px 14px;">
+                <div class="circle-member">
+                  <div class="member-left">
+                    <div class="avatar-circle" style="background:#e6f7f5;color:#0f766e;">M</div>
+                    <div><strong>Mom (Ananya)</strong><span>Protected • Auto-alerts ON</span></div>
+                  </div>
+                  <span class="badge badge-safe">Active</span>
+                </div>
+                <div class="circle-member">
+                  <div class="member-left">
+                    <div class="avatar-circle" style="background:#eef2ff;color:#4338ca;">D</div>
+                    <div><strong>Dad (Rajesh)</strong><span>Last checked link 3h ago</span></div>
+                  </div>
+                  <span class="badge badge-safe">Active</span>
+                </div>
+                <div class="circle-member">
+                  <div class="member-left">
+                    <div class="avatar-circle" style="background:#fffbeb;color:#d97706;">G</div>
+                    <div><strong>Grandma (Kamla)</strong><span>Large-text alerts enabled</span></div>
+                  </div>
+                  <span class="badge badge-teal">Shielded</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- SCREEN 8: PROGRESS & SETTINGS -->
+            <section class="screen has-tabbar" id="screen-profile" data-screen="profile">
+              <div class="top-bar">
+                <button class="icon-btn" data-goto="home" aria-label="Back">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <span class="top-title">Progress &amp; Settings</span>
+                <span style="width:38px;"></span>
+              </div>
+
+              <div class="profile-header">
+                <div class="profile-avatar">MS</div>
+                <div>
+                  <h3 style="font-size:16px;font-weight:800;color:var(--navy);">Maya Sharma</h3>
+                  <p style="font-size:12px;color:var(--text-muted);">Level 4 • Pause Guardian</p>
+                  <span class="badge badge-teal" style="margin-top:4px;">Top 12% in School Challenge</span>
+                </div>
+              </div>
+
+              <div class="stats-3">
+                <div class="stat-box"><strong id="profCaught">14</strong><span>Threats Caught</span></div>
+                <div class="stat-box"><strong id="profAccuracy">91%</strong><span>Quiz Accuracy</span></div>
+                <div class="stat-box"><strong id="profXP">420</strong><span>Total XP</span></div>
+              </div>
+
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:13px;color:var(--navy);">7-Day Safe Streak</strong>
+                  <span class="badge badge-warn">🔥 7 days</span>
+                </div>
+                <div class="week-strip">
+                  <div class="day-pill done">M<br/>✓</div>
+                  <div class="day-pill done">T<br/>✓</div>
+                  <div class="day-pill done">W<br/>✓</div>
+                  <div class="day-pill done">T<br/>✓</div>
+                  <div class="day-pill done">F<br/>✓</div>
+                  <div class="day-pill done">S<br/>✓</div>
+                  <div class="day-pill done">S<br/>✓</div>
+                </div>
+              </div>
+
+              <div class="section-hdr"><h3>Earned Badges</h3></div>
+              <div class="badges-row">
+                <div class="badge-tile"><span class="b-ico">🛡️</span>Phish Hunter</div>
+                <div class="badge-tile"><span class="b-ico">⏸️</span>Pause Pro</div>
+                <div class="badge-tile"><span class="b-ico">🔎</span>Fact Checker</div>
+              </div>
+
+              <div class="section-hdr"><h3>Safety Controls</h3></div>
+              <div class="card" style="padding:4px 14px;">
+                <div class="setting-row">
+                  <div><strong>Clipboard Link Guard</strong><span>Alert when copying risky URLs</span></div>
+                  <button class="toggle on" aria-label="Toggle clipboard guard"></button>
+                </div>
+                <div class="setting-row">
+                  <div><strong>Family Alert Sharing</strong><span>Notify circle of high-risk scams</span></div>
+                  <button class="toggle on" aria-label="Toggle family alert sharing"></button>
+                </div>
+                <div class="setting-row">
+                  <div><strong>On-Device Privacy Mode</strong><span>Keep scanned messages offline</span></div>
+                  <button class="toggle on" aria-label="Toggle privacy mode"></button>
+                </div>
+                <div class="setting-row">
+                  <div><strong>Daily 60s Quiz Reminder</strong><span>Gentle evening habit nudge</span></div>
+                  <button class="toggle" aria-label="Toggle daily quiz reminder"></button>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- ANALYZING OVERLAY -->
+          <div class="analyzing-overlay" id="analyzingOverlay">
+            <div class="pulse-shield">
+              <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+                <path d="M24 4L8 11V22.4C8 33 14.8 42.2 24 45C33.2 42.2 40 33 40 22.4V11L24 4Z" fill="white" fill-opacity="0.2" stroke="white" stroke-width="2.6"/>
+                <rect x="18" y="16.5" width="4.4" height="14" rx="2.2" fill="white"/>
+                <rect x="25.6" y="16.5" width="4.4" height="14" rx="2.2" fill="#99F6E4"/>
+              </svg>
+            </div>
+            <h3 style="font-size:17px;font-weight:800;color:var(--navy);">VeriPause is checking…</h3>
+            <p id="analyzingStep" style="font-size:12.5px;color:var(--text-muted);">Scanning domain &amp; emotional urgency cues</p>
+            <div class="progress-track"><div class="progress-fill" id="analyzingFill"></div></div>
+          </div>
+
+          <!-- BOTTOM TAB BAR -->
+          <nav class="tab-bar" id="tabBar">
+            <button class="tab-btn active" data-goto="home">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+              Home
+            </button>
+            <button class="tab-btn" data-goto="quiz">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Lab
+            </button>
+            <button class="tab-btn" data-goto="scan" aria-label="Quick Scan">
+              <span class="tab-scan-fab">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="2.8"/></svg>
+              </span>
+            </button>
+            <button class="tab-btn" data-goto="community">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              Alerts
+            </button>
+            <button class="tab-btn" data-goto="profile">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              Profile
+            </button>
+          </nav>
+
+          <!-- TOAST -->
+          <div class="toast" id="toast"></div>
+        </div>
+      </div>
+
+      <div class="stage-caption">
+        <span>Interactive Prototype</span> • Use <kbd>←</kbd> <kbd>→</kbd> or click directly inside the phone
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

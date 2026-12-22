@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VeriPause — Project Proposal &amp; UI/UX Designs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, Arial, sans-serif;
+      color: #0f172a;
+      background: #e2e8f0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 297mm;
+      height: 210mm;
+      background: #f8fafc;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      padding: 15mm 16mm 13mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* ===========================
+       HEADER & FOOTER CHROME
+       =========================== */
+    .p-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #dbe4ef;
+      padding-bottom: 7px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .p-header-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .mini-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #14243e, #0d9488);
+      display: grid;
+      place-items: center;
+    }
+
+    .p-eyebrow {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #0f766e;
+    }
+
+    .p-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #14243e;
+      letter-spacing: -0.025em;
+    }
+
+    .p-sub {
+      font-size: 10.5px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .p-footer {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5px;
+      color: #64748b;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* ===========================
+       PAGE 1: COVER
+       =========================== */
+    .cover {
+      background: linear-gradient(135deg, #0f1e36 0%, #173454 55%, #0d9488 100%);
+      color: #ffffff;
+      padding: 20mm 22mm;
+      justify-content: space-between;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(94, 234, 212, 0.22) 0%, transparent 68%);
+      top: -120px;
+      right: -80px;
+    }
+
+    .cover::after {
+      content: '';
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+      bottom: -90px;
+      left: -60px;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .cover-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: grid;
+      place-items: center;
+    }
+
+    .cover h1 {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    .cover-lead {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 470px;
+      margin-bottom: 22px;
+    }
+
+    .cover-stats {
+      display: flex;
+      gap: 14px;
+    }
+
+    .c-stat {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 11px 16px;
+      min-width: 118px;
+    }
+
+    .c-stat strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: #5eead4;
+    }
+
+    .c-stat span {
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 600;
+    }
+
+    .cover-phones {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      height: 122mm;
+    }
+
+    .mock-cover {
+      width: 56mm;
+      border-radius: 18px;
+      border: 4px solid #0b1220;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.38);
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .mock-cover img {
+      width: 100%;
+      display: block;
+    }
+
+    .mock-cover.back {
+      position: absolute;
+      right: 0;
+      top: 10mm;
+      transform: rotate(6deg) scale(0.9);
+      opacity: 0.94;
+    }
+
+    .mock-cover.front {
+      position: relative;
+      z-index: 2;
+      margin-right: 26mm;
+      transform: rotate(-3deg);
+    }
+
+    .cover-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.78);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===========================
+       CONTENT CARDS & GRIDS
+       =========================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .box {
+      background: #ffffff;
+      border: 1px solid #dbe4ef;
+      border-radius: 14px;
+      padding: 13px 15px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .box h3 {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #14243e;
+      margin-bottom: 6px;
+    }
+
+    .box p, .box li {
+      font-size: 10px;
+      line-height: 1.5;
+      color: #475569;
+    }
+
+    .box ul {
+      padding-left: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-card {
+      background: #14243e;
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: #5eead4;
+      margin-bottom: 2px;
+    }
+
+    .stat-card span {
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.35;
+      display: block;
+    }
+
+    .persona-card {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .persona-av {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #14243e, #0d9488);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .chip {
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e6f7f5;
+      color: #0f766e;
+    }
+
+    .chip.warn {
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+
+    .journey-step {
+      background: #f1f5f9;
+      border: 1px solid #dbe4ef;
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+
+    .journey-step .step-tag {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #0d9488;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .journey-step strong {
+      display: block;
+      font-size: 10.5px;
+      color: #14243e;
+      margin: 2px 0;
+    }
+
+    .journey-step p {
+      font-size: 9px;
+      color: #475569;
+      line-height: 1.38;
+    }
+
+    /* Color swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .swatch {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #dbe4ef;
+      background: #fff;
+    }
+
+    .swatch-color {
+      height: 26px;
+    }
+
+    .swatch-info {
+      padding: 4px 6px;
+      font-size: 8px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .swatch-info span {
+      display: block;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    /* ===========================
+       SCREEN SHOWCASE PAGES
+       =========================== */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      flex: 1;
+      align-items: center;
+    }
+
+    .screen-block {
+      background: #ffffff;
+      border: 1px solid #dbe4ef;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 62mm 1fr;
+      gap: 14px;
+      align-items: center;
+      height: 100%;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .phone-shot {
+      width: 62mm;
+      border-radius: 16px;
+      border: 4px solid #0f172a;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+      background: #fff;
+    }
+
+    .phone-shot img {
+      width: 100%;
+      display: block;
+    }
+
+    .screen-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .screen-num-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #14243e;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .screen-notes h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #14243e;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .screen-notes p {
+      font-size: 9.8px;
+      line-height: 1.48;
+      color: #475569;
+    }
+
+    .note-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .note-item {
+      background: #f8fafc;
+      border-left: 3px solid #0d9488;
+      padding: 6px 8px;
+      border-radius: 0 8px 8px 0;
+      font-size: 9.2px;
+      line-height: 1.38;
+      color: #334155;
+    }
+
+    .note-item strong {
+      color: #14243e;
+    }
+
+    .proto-strip {
+      background: linear-gradient(135deg, #14243e 0%, #1d3c63 60%, #0d9488 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 10px;
+      flex-shrink: 0;
+    }
+
+    .proto-strip h4 {
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .proto-strip p {
+      font-size: 9.2px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .proto-code {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-family: Consolas, monospace;
+      font-size: 9.5px;
+      color: #99f6e4;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =============================
+       PAGE 1: COVER
+       ============================= -->
+  <section class="page cover">
+    <div class="cover-top">
+      <div class="cover-pill">Theme: Digital Resilience</div>
+      <div class="cover-pill">Track: Think Before You Click</div>
+    </div>
+
+    <div class="cover-grid">
+      <div>
+        <div class="cover-brand">
+          <div class="cover-logo">
+            <svg width="34" height="34" viewBox="0 0 48 48" fill="none">
+              <path d="M24 4L8 11V22.4C8 33 14.8 42.2 24 45C33.2 42.2 40 33 40 22.4V11L24 4Z" fill="#0D9488" fill-opacity="0.38" stroke="white" stroke-width="2.8"/>
+              <rect x="18" y="16.5" width="4.4" height="14" rx="2.2" fill="white"/>
+              <rect x="25.6" y="16.5" width="4.4" height="14" rx="2.2" fill="#99F6E4"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#99f6e4;">Project Proposal &amp; UI/UX Design</div>
+            <div style="font-size:20px;font-weight:800;">VeriPause</div>
+          </div>
+        </div>
+
+        <h1>Pause. Verify.<br/>Click Safely.</h1>
+        <p class="cover-lead">
+          A privacy-first mobile companion that helps everyday users spot phishing links, urgent scams, and viral fake news <strong>before</strong> they click or forward — turning hesitation into a lasting digital safety habit.
+        </p>
+
+        <div class="cover-stats">
+          <div class="c-stat"><strong>8 Screens</strong><span>Complete mobile UX flow</span></div>
+          <div class="c-stat"><strong>100% Live</strong><span>Clickable HTML prototype</span></div>
+          <div class="c-stat"><strong>On-Device</strong><span>Privacy-first design</span></div>
+        </div>
+      </div>
+
+      <div class="cover-phones">
+        <div class="mock-cover back">
+          <img src="assets/screens/screen-4-result.png" alt="VeriPause Safety Verdict" />
+        </div>
+        <div class="mock-cover front">
+          <img src="assets/screens/screen-2-home.png" alt="VeriPause Shield Dashboard" />
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-bottom">
+      <span><strong>Selected Track:</strong> Think Before You Click — Spotting Fake News and Scams</span>
+      <span>Deliverable: Single PDF Proposal + 8 Key UI/UX Screens + Clickable Prototype</span>
+    </div>
+  </section>
+
+  <!-- =============================
+       PAGE 2: PROBLEM & INSIGHTS
+       ============================= -->
+  <section class="page">
+    <div class="p-header">
+      <div class="p-header-left">
+        <div class="mini-logo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5.5V11.2C4 16.5 7.4 21.1 12 22.5C16.6 21.1 20 16.5 20 11.2V5.5L12 2Z" stroke="white" stroke-width="2"/><rect x="9.2" y="8" width="2" height="7" rx="1" fill="white"/><rect x="12.8" y="8" width="2" height="7" rx="1" fill="#5EEAD4"/></svg>
+        </div>
+        <div>
+          <div class="p-eyebrow">01 • Problem Identification</div>
+          <div class="p-title">Why People Click Scams &amp; Forward Fake News</div>
+        </div>
+      </div>
+      <div class="p-sub">Page 2 of 7</div>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:12px;">
+      <div class="stat-card">
+        <strong>Urgency Trap</strong>
+        <span>Modern scams manufacture panic (“10 minutes left!”, “Account locked!”) to bypass rational thinking before users check the sender.</span>
+      </div>
+      <div class="stat-card" style="background:#0f766e;">
+        <strong>Friction Gap</strong>
+        <span>Fact-checking today takes 4–5 steps (copy, switch apps, search, read dense articles) — so most people just tap or forward instead.</span>
+      </div>
+      <div class="stat-card" style="background:#1e3a5f;">
+        <strong>Family Ripple</strong>
+        <span>One unverified WhatsApp forward spreads rapidly across family groups, disproportionately putting parents and grandparents at risk.</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:12px;">
+      <div class="box">
+        <h3>The Core Problem Statement</h3>
+        <p style="font-size:10.5px;margin-bottom:8px;">
+          Students, young adults, and everyday smartphone users receive dozens of urgent SMS alerts, social media giveaways, and viral forwards every day. Because <strong>emotional urgency</strong> and <strong>app-switching friction</strong> work against them, users frequently click lookalike links or spread misinformation <em>before</em> verifying credibility.
+        </p>
+        <ul>
+          <li><strong>Hard to spot lookalikes:</strong> Domains like <code>secure-bank-kyc.xyz</code> mimic trusted brands on small mobile screens.</li>
+          <li><strong>Jargon overload:</strong> Technical warnings (“SSL mismatch”, “SPF fail”) confuse non-technical users.</li>
+          <li><strong>No habit loop:</strong> Passive advice posters are forgotten; users rarely get safe practice with realistic scams.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h3>Primary User Persona</h3>
+        <div class="persona-card" style="margin-top:4px;">
+          <div class="persona-av">MS</div>
+          <div>
+            <strong style="font-size:12px;color:#14243e;">Maya Sharma, 17 • High School Student</strong>
+            <p style="font-size:9.5px;color:#64748b;margin-bottom:5px;">Active on WhatsApp, Instagram &amp; SMS • Family’s go-to tech helper</p>
+            <p><strong>Goal:</strong> Quickly verify suspicious links and stop fake news from confusing her parents and grandma.</p>
+            <p style="margin-top:4px;"><strong>Frustration:</strong> “I don’t have time to Google every forward, and I hate guessing whether a scholarship text is real.”</p>
+            <div class="tag-row">
+              <span class="chip">Fast mobile user</span>
+              <span class="chip">Protects family</span>
+              <span class="chip warn">Gets 5+ spam texts/wk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" style="flex:1;">
+      <h3>User Journey Pain Points — Where Today’s Tools Fail</h3>
+      <div class="grid-4" style="margin-top:8px;">
+        <div class="journey-step">
+          <div class="step-tag">Stage 1 • Trigger</div>
+          <strong>Receives Urgent Message</strong>
+          <p>“Your bank account is suspended! Tap in 10 mins.” Emotion spikes immediately.</p>
+        </div>
+        <div class="journey-step">
+          <div class="step-tag">Stage 2 • Friction</div>
+          <strong>Unsure How to Verify</strong>
+          <p>Opening a browser, typing the rumor, and judging sources feels too slow in the moment.</p>
+        </div>
+        <div class="journey-step">
+          <div class="step-tag">Stage 3 • Mistake</div>
+          <strong>Clicks or Forwards</strong>
+          <p>Taps the spoofed link or shares the warning “just in case” to family group chats.</p>
+        </div>
+        <div class="journey-step" style="background:#e6f7f5;border-color:#99e2d9;">
+          <div class="step-tag" style="color:#0f766e;">VeriPause Opportunity</div>
+          <strong>10-Second Safe Pause</strong>
+          <p>Paste → instant color verdict → plain-language clue → one-tap family warning.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-footer">
+      <span>VeriPause • Think Before You Click</span>
+      <span>Digital Resilience UI/UX Competition Proposal</span>
+    </div>
+  </section>
+
+  <!-- =============================
+       PAGE 3: SOLUTION, FLOW & DESIGN SYSTEM
+       ============================= -->
+  <section class="page">
+    <div class="p-header">
+      <div class="p-header-left">
+        <div class="mini-logo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5.5V11.2C4 16.5 7.4 21.1 12 22.5C16.6 21.1 20 16.5 20 11.2V5.5L12 2Z" stroke="white" stroke-width="2"/><rect x="9.2" y="8" width="2" height="7" rx="1" fill="white"/><rect x="12.8" y="8" width="2" height="7" rx="1" fill="#5EEAD4"/></svg>
+        </div>
+        <div>
+          <div class="p-eyebrow">02 • Proposed Solution &amp; System</div>
+          <div class="p-title">VeriPause: Turning Hesitation Into Resilience</div>
+        </div>
+      </div>
+      <div class="p-sub">Page 3 of 7</div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:12px;">
+      <div class="box">
+        <div style="font-size:15px;margin-bottom:3px;">🛡️</div>
+        <h3>1. Quick Scan Shield</h3>
+        <p>Inspect pasted SMS, URLs, or screenshots offline without ever opening risky links or uploading private chats.</p>
+      </div>
+      <div class="box">
+        <div style="font-size:15px;margin-bottom:3px;">🔎</div>
+        <h3>2. Plain-Language Clues</h3>
+        <p>Highlights exact red-flag phrases inline, compares lookalike domains, and measures urgency &amp; fear tactics.</p>
+      </div>
+      <div class="box">
+        <div style="font-size:15px;margin-bottom:3px;">⚡</div>
+        <h3>3. 60s Scam Lab</h3>
+        <p>Bite-sized “Real or Scam?” daily practice builds instinctive detection skills through streaks, XP, and badges.</p>
+      </div>
+      <div class="box">
+        <div style="font-size:15px;margin-bottom:3px;">👨‍👩‍👧</div>
+        <h3>4. Safe Family Circle</h3>
+        <p>Trending community alerts with one-tap warnings keep parents and grandparents shielded in large, clear text.</p>
+      </div>
+    </div>
+
+    <!-- End-to-End Navigation Flow SVG -->
+    <div class="box" style="margin-bottom:12px;">
+      <h3>End-to-End User Flow &amp; Screen Architecture (8 Screens)</h3>
+      <svg width="100%" height="106" viewBox="0 0 920 106" style="margin-top:6px;">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+          </marker>
+        </defs>
+        <!-- Nodes Row 1 -->
+        <rect x="4" y="18" width="96" height="44" rx="10" fill="#14243e"/>
+        <text x="52" y="37" fill="#5eead4" font-size="9" font-weight="800" text-anchor="middle">SCREEN 1</text>
+        <text x="52" y="51" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">Onboarding</text>
+
+        <line x1="100" y1="40" x2="122" y2="40" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <rect x="126" y="18" width="102" height="44" rx="10" fill="#0d9488"/>
+        <text x="177" y="37" fill="#ccfbf1" font-size="9" font-weight="800" text-anchor="middle">SCREEN 2 (HUB)</text>
+        <text x="177" y="51" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">Dashboard</text>
+
+        <line x1="228" y1="40" x2="250" y2="40" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <rect x="254" y="18" width="96" height="44" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+        <text x="302" y="37" fill="#0f766e" font-size="9" font-weight="800" text-anchor="middle">SCREEN 3</text>
+        <text x="302" y="51" fill="#14243e" font-size="10.5" font-weight="700" text-anchor="middle">Quick Scan</text>
+
+        <line x1="350" y1="40" x2="372" y2="40" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <rect x="376" y="18" width="98" height="44" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="425" y="37" fill="#b91c1c" font-size="9" font-weight="800" text-anchor="middle">SCREEN 4</text>
+        <text x="425" y="51" fill="#7f1d1d" font-size="10.5" font-weight="700" text-anchor="middle">Verdict Card</text>
+
+        <line x1="474" y1="40" x2="496" y2="40" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <rect x="500" y="18" width="102" height="44" rx="10" fill="#ffffff" stroke="#14243e" stroke-width="1.6"/>
+        <text x="551" y="37" fill="#1e3a5f" font-size="9" font-weight="800" text-anchor="middle">SCREEN 5</text>
+        <text x="551" y="51" fill="#14243e" font-size="10.5" font-weight="700" text-anchor="middle">Breakdown</text>
+
+        <line x1="602" y1="40" x2="624" y2="40" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <rect x="628" y="18" width="92" height="44" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.6"/>
+        <text x="674" y="37" fill="#4338ca" font-size="9" font-weight="800" text-anchor="middle">SCREEN 6</text>
+        <text x="674" y="51" fill="#1e1b4b" font-size="10.5" font-weight="700" text-anchor="middle">Scam Lab</text>
+
+        <line x1="720" y1="40" x2="742" y2="40" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <rect x="746" y="18" width="84" height="44" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+        <text x="788" y="37" fill="#b45309" font-size="9" font-weight="800" text-anchor="middle">SCREEN 7</text>
+        <text x="788" y="51" fill="#78350f" font-size="10.5" font-weight="700" text-anchor="middle">Alerts</text>
+
+        <line x1="830" y1="40" x2="844" y2="40" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+        <rect x="846" y="18" width="70" height="44" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+        <text x="881" y="37" fill="#475569" font-size="8.5" font-weight="800" text-anchor="middle">SCREEN 8</text>
+        <text x="881" y="51" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">Profile</text>
+
+        <!-- Bottom Tab Bar Return Arrow -->
+        <path d="M 881 62 L 881 84 L 177 84 L 177 65" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+        <rect x="372" y="75" width="318" height="19" rx="9" fill="#e6f7f5" stroke="#99e2d9"/>
+        <text x="531" y="88" fill="#0f766e" font-size="9" font-weight="700" text-anchor="middle">Persistent 5-Tab Bar: Home • Lab • Scan (FAB) • Alerts • Profile</text>
+      </svg>
+    </div>
+
+    <!-- Design System -->
+    <div class="grid-2" style="flex:1;">
+      <div class="box">
+        <h3>Color System — Calm Trust, Clear Severity</h3>
+        <p>Unlike intimidating “dark hacker” security apps, VeriPause uses a friendly light canvas with unmistakable traffic-light verdicts.</p>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="swatch-color" style="background:#14243e;"></div><div class="swatch-info">Trust Navy<span>#14243E</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#0d9488;"></div><div class="swatch-info">Shield Teal<span>#0D9488</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#059669;"></div><div class="swatch-info">Safe Green<span>#059669</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#d97706;"></div><div class="swatch-info">Caution Amber<span>#D97706</span></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#dc2626;"></div><div class="swatch-info">Risk Red<span>#DC2626</span></div></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Typography, Accessibility &amp; Craft</h3>
+        <ul>
+          <li><strong>Typeface:</strong> <em>Plus Jakarta Sans</em> — clean geometric humanist font with high x-height for fast mobile scanning.</li>
+          <li><strong>Color + Icon + Text:</strong> Every risk verdict combines color, icon, and numeric score (never relying on color alone).</li>
+          <li><strong>Touch Targets:</strong> Primary CTAs and bottom tabs use ≥44px tap areas with generous card breathing room.</li>
+          <li><strong>Tone of Voice:</strong> Supportive, non-judgmental coach (“Pause &amp; check”) rather than scolding alerts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="p-footer">
+      <span>VeriPause • Think Before You Click</span>
+      <span>Architecture, User Flow &amp; Visual Design System</span>
+    </div>
+  </section>
+
+  <!-- =============================
+       PAGE 4: SCREENS 1 & 2
+       ============================= -->
+  <section class="page">
+    <div class="p-header">
+      <div class="p-header-left">
+        <div class="mini-logo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5.5V11.2C4 16.5 7.4 21.1 12 22.5C16.6 21.1 20 16.5 20 11.2V5.5L12 2Z" stroke="white" stroke-width="2"/><rect x="9.2" y="8" width="2" height="7" rx="1" fill="white"/><rect x="12.8" y="8" width="2" height="7" rx="1" fill="#5EEAD4"/></svg>
+        </div>
+        <div>
+          <div class="p-eyebrow">03 • Key UI/UX Screens (1–2 of 8)</div>
+          <div class="p-title">First Impression &amp; Home Shield Dashboard</div>
+        </div>
+      </div>
+      <div class="p-sub">Page 4 of 7</div>
+    </div>
+
+    <div class="showcase-grid">
+      <div class="screen-block">
+        <div class="phone-shot"><img src="assets/screens/screen-1-onboarding.png" alt="Screen 1 Onboarding" /></div>
+        <div class="screen-notes">
+          <span class="screen-num-pill">Screen 01 • Entry</span>
+          <h3>Welcome &amp; Onboarding</h3>
+          <p>Establishes instant trust in under 3 seconds. Users grasp the core habit — <em>Pause, Verify, Click Safely</em> — with zero clutter or account signup wall.</p>
+          <div class="note-list">
+            <div class="note-item"><strong>Iconic Brand Mark:</strong> A shield merged with a “pause” symbol immediately communicates the product metaphor.</div>
+            <div class="note-item"><strong>3 Value Pillars:</strong> Instant Check, Plain-Language Clues, and 60s Scam Lab set clear expectations.</div>
+            <div class="note-item"><strong>Privacy Reassurance:</strong> Explicitly states checks run on-device right below the primary CTA.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-block">
+        <div class="phone-shot"><img src="assets/screens/screen-2-home.png" alt="Screen 2 Shield Dashboard" /></div>
+        <div class="screen-notes">
+          <span class="screen-num-pill">Screen 02 • Hub</span>
+          <h3>Shield Dashboard</h3>
+          <p>A calm daily command center combining positive reinforcement (Resilience Score ring &amp; streak) with one-tap scanning actions.</p>
+          <div class="note-list">
+            <div class="note-item"><strong>Resilience Score Ring:</strong> Turns digital safety into a motivating, measurable metric (78/100) rather than fear.</div>
+            <div class="note-item"><strong>3-Tile Quick Check:</strong> Fast routes for Paste SMS, Check Link, or Screenshot right above the fold.</div>
+            <div class="note-item"><strong>Live Alert Banner:</strong> Surfaces trending local scams (e.g., Fake Scholarship SMS) with tap-to-warn access.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-footer">
+      <span>VeriPause • Think Before You Click</span>
+      <span>Screens 1–2: Onboarding &amp; Shield Dashboard</span>
+    </div>
+  </section>
+
+  <!-- =============================
+       PAGE 5: SCREENS 3 & 4
+       ============================= -->
+  <section class="page">
+    <div class="p-header">
+      <div class="p-header-left">
+        <div class="mini-logo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5.5V11.2C4 16.5 7.4 21.1 12 22.5C16.6 21.1 20 16.5 20 11.2V5.5L12 2Z" stroke="white" stroke-width="2"/><rect x="9.2" y="8" width="2" height="7" rx="1" fill="white"/><rect x="12.8" y="8" width="2" height="7" rx="1" fill="#5EEAD4"/></svg>
+        </div>
+        <div>
+          <div class="p-eyebrow">03 • Key UI/UX Screens (3–4 of 8)</div>
+          <div class="p-title">Friction-Free Scanning &amp; Actionable Verdict</div>
+        </div>
+      </div>
+      <div class="p-sub">Page 5 of 7</div>
+    </div>
+
+    <div class="showcase-grid">
+      <div class="screen-block">
+        <div class="phone-shot"><img src="assets/screens/screen-3-scan.png" alt="Screen 3 Quick Scan" /></div>
+        <div class="screen-notes">
+          <span class="screen-num-pill">Screen 03 • Inspect</span>
+          <h3>Quick Scan</h3>
+          <p>Eliminates the friction of traditional fact-checking. Users paste any suspicious message, URL, or screenshot and receive feedback in seconds.</p>
+          <div class="note-list">
+            <div class="note-item"><strong>Segmented Input Modes:</strong> Smooth switcher between Paste Text, Link URL, and Screenshot OCR.</div>
+            <div class="note-item"><strong>Realistic Sample Chips:</strong> Lets judges &amp; first-time users test Phishing, Fake News, and Safe Notice in one tap.</div>
+            <div class="note-item"><strong>Offline Shield Bar:</strong> Confirms risky links are never opened automatically and private chats stay local.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-block">
+        <div class="phone-shot"><img src="assets/screens/screen-4-result.png" alt="Screen 4 Safety Verdict" /></div>
+        <div class="screen-notes">
+          <span class="screen-num-pill">Screen 04 • Verdict</span>
+          <h3>Safety Verdict</h3>
+          <p>Delivers an unmistakable decision card with inline phrase highlighting so users immediately see <em>which words</em> triggered the warning.</p>
+          <div class="note-list">
+            <div class="note-item"><strong>High-Contrast Verdict:</strong> Color-coded card pairs plain text (“Likely Phishing Scam”) with a clear 92/100 Risk Score.</div>
+            <div class="note-item"><strong>Inline Clue Highlights:</strong> Underlines “URGENT”, “10 minutes”, “OTP”, and the spoofed <code>.xyz</code> link in context.</div>
+            <div class="note-item"><strong>Decisive Next Steps:</strong> One-tap Block &amp; Report, Inspect Clues, or Share Safe Warning with family.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-footer">
+      <span>VeriPause • Think Before You Click</span>
+      <span>Screens 3–4: Quick Scan &amp; Safety Verdict</span>
+    </div>
+  </section>
+
+  <!-- =============================
+       PAGE 6: SCREENS 5 & 6
+       ============================= -->
+  <section class="page">
+    <div class="p-header">
+      <div class="p-header-left">
+        <div class="mini-logo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5.5V11.2C4 16.5 7.4 21.1 12 22.5C16.6 21.1 20 16.5 20 11.2V5.5L12 2Z" stroke="white" stroke-width="2"/><rect x="9.2" y="8" width="2" height="7" rx="1" fill="white"/><rect x="12.8" y="8" width="2" height="7" rx="1" fill="#5EEAD4"/></svg>
+        </div>
+        <div>
+          <div class="p-eyebrow">03 • Key UI/UX Screens (5–6 of 8)</div>
+          <div class="p-title">Deep-Dive Education &amp; Active Practice</div>
+        </div>
+      </div>
+      <div class="p-sub">Page 6 of 7</div>
+    </div>
+
+    <div class="showcase-grid">
+      <div class="screen-block">
+        <div class="phone-shot"><img src="assets/screens/screen-5-breakdown.png" alt="Screen 5 Red-Flag Breakdown" /></div>
+        <div class="screen-notes">
+          <span class="screen-num-pill">Screen 05 • Educate</span>
+          <h3>Red-Flag Breakdown</h3>
+          <p>Moves beyond binary “safe/unsafe” labels by teaching users the psychology and visual anatomy behind social-engineering attacks.</p>
+          <div class="note-list">
+            <div class="note-item"><strong>Side-by-Side Domain Check:</strong> Visually contrasts <code>secure-bank-kyc.xyz</code> against an official domain example.</div>
+            <div class="note-item"><strong>Psychological Trigger Meter:</strong> Quantifies Urgency (94%), Fear (86%), and Source Credibility (12%).</div>
+            <div class="note-item"><strong>3-Step Safe Habit:</strong> Actionable takeaway checklist users can apply even without opening the app.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-block">
+        <div class="phone-shot"><img src="assets/screens/screen-6-quiz.png" alt="Screen 6 Scam Lab Challenge" /></div>
+        <div class="screen-notes">
+          <span class="screen-num-pill">Screen 06 • Practice</span>
+          <h3>Scam Lab Challenge</h3>
+          <p>A playful, Duolingo-inspired daily micro-challenge that trains users to pause and spot red flags before real money or data is on the line.</p>
+          <div class="note-list">
+            <div class="note-item"><strong>Realistic Message Cards:</strong> Replicates everyday SMS and WhatsApp forwards (delivery fees, school portals, prize scams).</div>
+            <div class="note-item"><strong>Instant Visual Coaching:</strong> Tapping “Scam / Fake” or “Looks Safe” reveals a tailored explanation &amp; awards +25 XP.</div>
+            <div class="note-item"><strong>Quick Clues Helper:</strong> Reinforces domain checks, urgency fees, and UPI PIN safety on every round.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-footer">
+      <span>VeriPause • Think Before You Click</span>
+      <span>Screens 5–6: Red-Flag Breakdown &amp; Scam Lab</span>
+    </div>
+  </section>
+
+  <!-- =============================
+       PAGE 7: SCREENS 7 & 8 + PROTOTYPE
+       ============================= -->
+  <section class="page">
+    <div class="p-header">
+      <div class="p-header-left">
+        <div class="mini-logo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5.5V11.2C4 16.5 7.4 21.1 12 22.5C16.6 21.1 20 16.5 20 11.2V5.5L12 2Z" stroke="white" stroke-width="2"/><rect x="9.2" y="8" width="2" height="7" rx="1" fill="white"/><rect x="12.8" y="8" width="2" height="7" rx="1" fill="#5EEAD4"/></svg>
+        </div>
+        <div>
+          <div class="p-eyebrow">03 • Key UI/UX Screens (7–8 of 8) &amp; Prototype</div>
+          <div class="p-title">Community Protection, Habits &amp; Live Prototype</div>
+        </div>
+      </div>
+      <div class="p-sub">Page 7 of 7</div>
+    </div>
+
+    <div class="showcase-grid" style="flex:1;">
+      <div class="screen-block">
+        <div class="phone-shot"><img src="assets/screens/screen-7-community.png" alt="Screen 7 Community Alerts" /></div>
+        <div class="screen-notes">
+          <span class="screen-num-pill">Screen 07 • Protect</span>
+          <h3>Community Alerts &amp; Family</h3>
+          <p>Turns individual vigilance into collective resilience so spotting one scam helps protect parents, elders, and classmates immediately.</p>
+          <div class="note-list">
+            <div class="note-item"><strong>Live Spike Indicators:</strong> Shows report counts (e.g., 312 reports) to highlight active local phishing waves.</div>
+            <div class="note-item"><strong>One-Tap Family Warning:</strong> Sends clear, calm warnings without forwarding the dangerous link itself.</div>
+            <div class="note-item"><strong>Inclusive Family Circle:</strong> Supports large-text alert mode for grandparents who are often targeted.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="screen-block">
+        <div class="phone-shot"><img src="assets/screens/screen-8-profile.png" alt="Screen 8 Progress & Settings" /></div>
+        <div class="screen-notes">
+          <span class="screen-num-pill">Screen 08 • Retain</span>
+          <h3>Progress &amp; Settings</h3>
+          <p>Sustains long-term digital resilience through motivating streak tracking, earned badges, and transparent user-controlled privacy toggles.</p>
+          <div class="note-list">
+            <div class="note-item"><strong>Meaningful Metrics:</strong> Tracks Threats Caught, Quiz Accuracy (91%), and Total XP at a glance.</div>
+            <div class="note-item"><strong>Streak &amp; Badge Loop:</strong> 7-day calendar strip and collectible badges (“Phish Hunter”, “Pause Pro”).</div>
+            <div class="note-item"><strong>User-Owned Privacy:</strong> Simple switches for Clipboard Link Guard, Family Sharing, and On-Device Mode.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proto-strip">
+      <div>
+        <h4>Clickable Prototype &amp; Next Steps</h4>
+        <p>
+          Fully interactive 8-screen prototype with live sample scanning, inline red-flag highlighting, expandable clue cards, working Scam Lab quiz (+XP score updates), family alert toasts, and settings toggles. Ready to deploy directly as a shareable link via GitHub Pages, Netlify, or Vercel.
+        </p>
+      </div>
+      <div class="proto-code">index.html • Live 8-Screen Flow</div>
+    </div>
+
+    <div class="p-footer">
+      <span>VeriPause • Think Before You Click — Digital Resilience Competition</span>
+      <span>End of Proposal • All 8 Key Screens Included</span>
+    </div>
+  </section>
+
+</body>
+</html>
